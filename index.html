@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickNotes - Markdown Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <i class="fas fa-feather-pointed"></i>
+                <h1>QuickNotes</h1>
+            </div>
+            <div class="top-actions">
+                <button id="newNoteBtn" class="primary-btn"><i class="fas fa-plus"></i> New Note</button>
+                <button id="themeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <aside class="sidebar">
+                <div class="search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search notes...">
+                    <button id="clearSearch" class="clear-search hidden"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="filter-row">
+                    <button class="fbtn active" data-filter="all">All</button>
+                    <button class="fbtn" data-filter="pinned">Pinned</button>
+                    <button class="fbtn" data-filter="recent">Recent</button>
+                </div>
+
+                <div class="list-head">
+                    <span id="listCount">0 notes</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="updated">Updated</option>
+                        <option value="created">Created</option>
+                        <option value="title">Title</option>
+                    </select>
+                </div>
+
+                <div id="notesList" class="notes-list"></div>
+
+                <div class="storage-info">
+                    <div class="storage-bar"><div id="storageFill"></div></div>
+                    <small id="storageText">0 KB used</small>
+                </div>
+            </aside>
+
+            <main class="editor-pane">
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-feather-pointed"></i>
+                    <h2>No note selected</h2>
+                    <p>Select a note from the list or create a new one</p>
+                    <button onclick="document.getElementById('newNoteBtn').click()" class="primary-btn">
+                        <i class="fas fa-plus"></i> Create Note
+                    </button>
+                </div>
+
+                <div id="editorArea" class="editor-area hidden">
+                    <div class="editor-head">
+                        <input type="text" id="noteTitle" class="title-input" placeholder="Untitled Note">
+                        <div class="head-actions">
+                            <button id="pinBtn" class="icon-btn" title="Pin note"><i class="far fa-thumb-tack"></i></button>
+                            <button id="deleteBtn" class="icon-btn danger" title="Delete note"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="tag-bar">
+                        <i class="fas fa-tags"></i>
+                        <div id="tagChips" class="tag-chips"></div>
+                        <input type="text" id="tagInput" placeholder="Add tag, press Enter">
+                    </div>
+
+                    <div class="format-bar" id="formatBar">
+                        <button data-wrap="**" title="Bold"><strong>B</strong></button>
+                        <button data-wrap="_" title="Italic"><em>I</em></button>
+                        <button data-wrap="~~" title="Strikethrough"><s>S</s></button>
+                        <span class="divider"></span>
+                        <button data-wrap="# " title="Heading"><i class="fas fa-heading"></i></button>
+                        <button data-wrap="> " title="Quote"><i class="fas fa-quote-right"></i></button>
+                        <button data-wrap="- " title="Bullet list"><i class="fas fa-list-ul"></i></button>
+                        <button data-wrap="1. " title="Numbered list"><i class="fas fa-list-ol"></i></button>
+                        <span class="divider"></span>
+                        <button data-wrap="`" title="Inline code"><i class="fas fa-code"></i></button>
+                        <button data-wrap="```\n" title="Code block"><i class="fas fa-square-code"></i></button>
+                        <button data-wrap="[text](url)" title="Link"><i class="fas fa-link"></i></button>
+                        <span class="divider"></span>
+                        <button id="tableBtn" title="Insert table"><i class="fas fa-table"></i></button>
+                        <span class="spacer"></span>
+                        <button id="viewToggle" class="view-btn active" data-view="split" title="Toggle view">
+                            <i class="fas fa-columns"></i> Split
+                        </button>
+                    </div>
+
+                    <div class="panes" id="panes">
+                        <textarea id="noteBody" class="body-input" placeholder="Start typing... Markdown is supported."></textarea>
+                        <div id="preview" class="preview"></div>
+                    </div>
+
+                    <footer class="editor-foot">
+                        <div class="stats-left">
+                            <span><i class="fas fa-i-cursor"></i> <b id="wcWords">0</b> words</span>
+                            <span><i class="fas fa-text-width"></i> <b id="wcChars">0</b> chars</span>
+                            <span><i class="fas fa-clock"></i> <b id="readTime">0</b> min read</span>
+                        </div>
+                        <div class="stats-right">
+                            <span id="saveStatus">Saved</span>
+                            <select id="templateSelect" class="tpl-select">
+                                <option value="">Insert snippet...</option>
+                                <option value="todo">To-Do List</option>
+                                <option value="meeting">Meeting Notes</option>
+                                <option value="code">Code Snippet</option>
+                                <option value="table">Table</option>
+                            </select>
+                        </div>
+                    </footer>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
